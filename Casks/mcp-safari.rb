@@ -20,14 +20,25 @@ cask "mcp-safari" do
     terminate_process "mcp-safari", match: :full
   end
 
+  uninstall quit: "com.epistates.MCPSafari"
+
   zap trash: [
     "~/.config/mcp-safari",
+    "~/Library/Application Scripts/com.epistates.MCPSafari",
+    "~/Library/Application Scripts/com.epistates.MCPSafari.Extension",
     "~/Library/Application Support/MCPSafari",
+    "~/Library/Containers/com.epistates.MCPSafari",
+    "~/Library/Containers/com.epistates.MCPSafari.Extension",
   ]
 
   caveats <<~EOS
     Open MCPSafari.app once so Safari picks up the extension, then enable it in
     Safari > Settings > Extensions > MCPSafari Extension.
+
+    Allow each site your agent needs from the MCPSafari button in Safari's
+    toolbar, which shows a "!" while a site is waiting. Safari doesn't ask by
+    itself. "Always Allow on Every Website" in the extension's settings allows
+    them all at once.
 
     Configure your MCP client:
 
