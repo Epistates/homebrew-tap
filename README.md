@@ -11,21 +11,24 @@ Homebrew packages from [Epistates](https://github.com/Epistates).
 ## Install
 
 ```sh
-brew trust epistates/tap
+brew trust --formula epistates/tap/mcp-safari-server
 brew install --cask epistates/tap/mcp-safari
 ```
 
-Homebrew 7 loads packages from a tap that isn't Homebrew's own only after you trust it. Installing a cask by its full name trusts that cask, but not the formula it depends on, so without `brew trust` the install stops at "Refusing to load formula epistates/tap/mcp-safari-server from untrusted tap". You trust a tap once.
+Homebrew 7 loads packages from a tap that isn't Homebrew's own only once you trust them. Installing a cask by its full name trusts that cask, but not the formula it depends on, so the first line trusts that one formula. Without it the install stops at "Refusing to load formula epistates/tap/mcp-safari-server from untrusted tap". Following Homebrew's advice, trust the packages you use rather than the whole tap: `brew trust epistates/tap` would trust everything here, now and later.
 
 Then open MCPSafari.app once, turn the extension on in Safari Settings > Extensions, and allow the sites your agent needs from the MCPSafari button in Safari's toolbar. The [MCPSafari README](https://github.com/Epistates/MCPSafari#readme) covers connecting your MCP client.
 
 ## Upgrade
 
+Name both MCPSafari parts in full, server first, so the app and server stay in step:
+
 ```sh
-brew upgrade
+brew upgrade epistates/tap/mcp-safari-server
+brew upgrade --cask epistates/tap/mcp-safari
 ```
 
-If you installed before Homebrew 7, run `brew trust epistates/tap` once first, or the upgrade may keep the version you have.
+Naming them also trusts them, which an install from before Homebrew 7 needs: a plain `brew upgrade` may keep the version you have.
 
 ## Check what you downloaded
 
