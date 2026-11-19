@@ -3,6 +3,11 @@ class McpSafariServer < Formula
   homepage "https://github.com/Epistates/MCPSafari"
   license "MIT"
 
+  livecheck do
+    url :homepage
+    strategy :github_latest
+  end
+
   depends_on macos: :sonoma
 
   on_macos do

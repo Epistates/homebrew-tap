@@ -10,6 +10,11 @@ cask "mcp-safari" do
   desc "Native Safari browser automation via the Model Context Protocol"
   homepage "https://github.com/Epistates/MCPSafari"
 
+  livecheck do
+    url :url
+    strategy :github_latest
+  end
+
   depends_on formula: "epistates/tap/mcp-safari-server"
   depends_on macos: :sonoma
 

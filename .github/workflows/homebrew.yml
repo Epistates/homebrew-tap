@@ -43,9 +43,9 @@ jobs:
           ruby -c Formula/pmetal.rb
           ruby -c Casks/mcp-safari.rb
           brew style ./Formula/mcp-safari-server.rb ./Formula/pmetal.rb ./Casks/mcp-safari.rb
-          brew audit --formula epistates/tap/mcp-safari-server --online
+          brew audit --formula --strict epistates/tap/mcp-safari-server --online
           brew audit --formula --strict epistates/tap/pmetal --online
-          brew audit --cask epistates/tap/mcp-safari --online
+          brew audit --cask --strict epistates/tap/mcp-safari --online
 
       - name: Fetch pmetal's source and check its sha256
         run: brew fetch --build-from-source --formula epistates/tap/pmetal
