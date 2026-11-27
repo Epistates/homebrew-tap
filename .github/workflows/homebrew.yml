@@ -24,6 +24,8 @@ permissions:
 
 env:
   HOMEBREW_NO_AUTO_UPDATE: "1"
+  # livecheck's GitHub strategies call the API; unauthenticated calls share a low rate limit.
+  HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
 
 jobs:
   lint:
