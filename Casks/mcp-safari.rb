@@ -21,8 +21,10 @@ cask "mcp-safari" do
   app "MCPSafari.app"
 
   preflight_steps do
-    # Kill running servers so the upgrade can replace the binary cleanly
-    terminate_process "mcp-safari", match: :full
+    # Stop running servers so they don't keep serving the old version. Matching
+    # the process name leaves alone anything that only mentions mcp-safari, such
+    # as an editor open on its config or a shell tailing its log.
+    terminate_process "mcp-safari"
   end
 
   uninstall quit: "com.epistates.MCPSafari"
