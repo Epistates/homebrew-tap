@@ -6,6 +6,7 @@ on:
       - "Casks/mcp-safari.rb"
       - "Formula/mcp-safari-server.rb"
       - "Formula/pmetal.rb"
+      - "formula_renames.json"
       - ".github/workflows/homebrew.yml"
   push:
     branches: ["main"]
@@ -13,6 +14,7 @@ on:
       - "Casks/mcp-safari.rb"
       - "Formula/mcp-safari-server.rb"
       - "Formula/pmetal.rb"
+      - "formula_renames.json"
       - ".github/workflows/homebrew.yml"
   schedule:
     # Weekly, so a moved tag or a changed source archive shows up before a user hits it.
@@ -47,7 +49,12 @@ jobs:
           brew style ./Formula/mcp-safari-server.rb ./Formula/pmetal.rb ./Casks/mcp-safari.rb
           brew audit --formula --strict epistates/tap/mcp-safari-server --online
           brew audit --formula --strict epistates/tap/pmetal --online
-          brew audit --cask --strict epistates/tap/mcp-safari --online
+          brew audit --cask --strict --signing epistates/tap/mcp-safari --online
+
+      - name: Fetch the MCPSafari app for every architecture and check its sha256
+        # The installs below run on Apple silicon only, so without this a wrong
+        # Intel checksum would reach users before CI saw it.
+        run: brew fetch --cask --arch=all epistates/tap/mcp-safari
 
       - name: Fetch pmetal's source and check its sha256
         run: brew fetch --build-from-source --formula epistates/tap/pmetal
