@@ -49,7 +49,7 @@ jobs:
           brew style ./Formula/mcp-safari-server.rb ./Formula/pmetal.rb ./Casks/mcp-safari.rb
           brew audit --formula --strict epistates/tap/mcp-safari-server --online
           brew audit --formula --strict epistates/tap/pmetal --online
-          brew audit --cask --strict --signing epistates/tap/mcp-safari --online
+          brew audit --cask --strict epistates/tap/mcp-safari --online
 
       - name: Fetch the MCPSafari app for every architecture and check its sha256
         # The installs below run on Apple silicon only, so without this a wrong
@@ -101,6 +101,13 @@ jobs:
               exit 1
               ;;
           esac
+
+      - name: Check the installed app and server are signed and notarized
+        # brew audit's --signing switch is disabled, so check what was installed.
+        run: |
+          codesign --verify --deep --strict -R=notarized --check-notarization /Applications/MCPSafari.app
+          spctl --assess --type execute --verbose /Applications/MCPSafari.app
+          codesign --verify --strict -R=notarized --check-notarization "$(brew --prefix)/bin/mcp-safari"
 
   pmetal-lifecycle:
     runs-on: macos-latest
