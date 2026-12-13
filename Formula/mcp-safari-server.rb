@@ -2,8 +2,8 @@ class McpSafariServer < Formula
   desc "Native Safari browser automation via the Model Context Protocol"
   homepage "https://github.com/Epistates/MCPSafari"
   # One universal binary, signed and notarized, serves Apple silicon and Intel.
-  url "https://github.com/Epistates/MCPSafari/releases/download/v0.4.2/MCPSafari-Server-universal-apple-darwin"
-  sha256 "f96e7619600287b3a7cbad9330d8f8c2957d294720834c7728689d02aac23950"
+  url "https://github.com/Epistates/MCPSafari/releases/download/v0.4.3/MCPSafari-Server-universal-apple-darwin"
+  sha256 "a0354d09f1d6f47199b31c1681c7d400d4570c835577a8681fe133471c892782"
   license "MIT"
 
   livecheck do
@@ -22,7 +22,10 @@ class McpSafariServer < Formula
     require "json"
     require "timeout"
 
-    IO.popen([bin/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
+    # Keep the test server's token files out of the real token folder, where a
+    # running Safari extension would find it and connect. The server ignores HOME.
+    env = { "MCP_SAFARI_TOKEN_ROOT" => testpath.to_s }
+    IO.popen(env, [bin/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
       request = {
         jsonrpc: "2.0", id: 1, method: "initialize",
         params: { protocolVersion: "2025-11-25", capabilities: {},
