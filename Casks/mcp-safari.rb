@@ -1,9 +1,9 @@
 cask "mcp-safari" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.2"
-  sha256 arm:   "db697be325e89da3867856ff221dd1b67d4533c34430ad61cb8b8c5c94652fb4",
-         intel: "9993c51df0a709ef6e9609ea3517293b1292f3234298712a6cb87ac1a62ad8eb"
+  version "0.4.3"
+  sha256 arm:   "58dc74676b8cef72b7cf85580288ff121f6d31e7b447c9d8ee399d4549c458a8",
+         intel: "f0b3e8f7be703c99394b90d676f00a375e394828a91a76ae4ca563e1bff43d1f"
 
   url "https://github.com/Epistates/MCPSafari/releases/download/v#{version}/MCPSafari-Extension-#{arch}.tar.gz"
   name "MCPSafari"
