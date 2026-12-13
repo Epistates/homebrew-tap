@@ -22,7 +22,10 @@ class McpSafariServer < Formula
     require "json"
     require "timeout"
 
-    IO.popen([bin/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
+    # Keep the test server's token files out of the real token folder, where a
+    # running Safari extension would find it and connect. The server ignores HOME.
+    env = { "MCP_SAFARI_TOKEN_ROOT" => testpath.to_s }
+    IO.popen(env, [bin/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
       request = {
         jsonrpc: "2.0", id: 1, method: "initialize",
         params: { protocolVersion: "2025-11-25", capabilities: {},
