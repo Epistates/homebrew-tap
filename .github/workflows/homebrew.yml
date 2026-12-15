@@ -86,7 +86,7 @@ jobs:
           brew tap epistates/tap "$GITHUB_WORKSPACE"
           brew trust --tap epistates/tap
 
-      - name: Install cask and verify server link
+      - name: Install cask and verify it links the app's server
         run: |
           brew install --cask epistates/tap/mcp-safari
 
@@ -95,7 +95,7 @@ jobs:
 
           link_target="$(readlink "$server_bin")"
           case "$link_target" in
-            ../Cellar/mcp-safari-server/*/bin/mcp-safari) ;;
+            /Applications/MCPSafari.app/Contents/Helpers/mcp-safari) ;;
             *)
               echo "Unexpected mcp-safari link target: $link_target"
               exit 1

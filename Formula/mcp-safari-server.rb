@@ -2,14 +2,20 @@ class McpSafariServer < Formula
   desc "Native Safari browser automation via the Model Context Protocol"
   homepage "https://github.com/Epistates/MCPSafari"
   # One universal binary, signed and notarized, serves Apple silicon and Intel.
-  url "https://github.com/Epistates/MCPSafari/releases/download/v0.4.3/MCPSafari-Server-universal-apple-darwin"
-  sha256 "a0354d09f1d6f47199b31c1681c7d400d4570c835577a8681fe133471c892782"
+  url "https://github.com/Epistates/MCPSafari/releases/download/v0.5.0/MCPSafari-Server-universal-apple-darwin"
+  sha256 "d8e6ca332b8742e8618f35bcd3e7260292e2ab43b0e24faf471afdefe2ec3925"
   license "MIT"
 
   livecheck do
     url :homepage
     strategy :github_latest
   end
+
+  # The mcp-safari cask carries a matching server from 0.5.0 and links it as
+  # mcp-safari, so this formula no longer links one of its own.
+  keg_only "the mcp-safari cask provides mcp-safari"
+
+  deprecate! date: "2026-12-15", because: "is included in the mcp-safari cask"
 
   depends_on macos: :sonoma
 
