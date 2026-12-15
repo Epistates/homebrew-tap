@@ -11,17 +11,25 @@ class McpSafariServer < Formula
     strategy :github_latest
   end
 
-  # The mcp-safari cask carries a matching server from 0.5.0 and links it as
-  # mcp-safari, so this formula no longer links one of its own.
-  keg_only "the mcp-safari cask provides mcp-safari"
-
   deprecate! date: "2026-12-15", because: "is included in the mcp-safari cask"
 
   depends_on macos: :sonoma
 
+  # The mcp-safari cask carries a matching server from 0.5.0 and links it as
+  # mcp-safari. This last version keeps its copy out of bin, so upgrading it
+  # removes the old link and frees the name for the cask.
   def install
-    bin.install "MCPSafari-Server-universal-apple-darwin" => "mcp-safari"
-    (bin/"mcp-safari").chmod 0755
+    libexec.install "MCPSafari-Server-universal-apple-darwin" => "mcp-safari"
+    (libexec/"mcp-safari").chmod 0755
+  end
+
+  def caveats
+    <<~EOS
+      The mcp-safari cask now includes the server. Install or upgrade it with
+        brew upgrade --cask epistates/tap/mcp-safari
+      then remove this formula with
+        brew uninstall mcp-safari-server
+    EOS
   end
 
   test do
@@ -31,7 +39,7 @@ class McpSafariServer < Formula
     # Keep the test server's token files out of the real token folder, where a
     # running Safari extension would find it and connect. The server ignores HOME.
     env = { "MCP_SAFARI_TOKEN_ROOT" => testpath.to_s }
-    IO.popen(env, [bin/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
+    IO.popen(env, [libexec/"mcp-safari", "--port", free_port.to_s], "r+") do |server|
       request = {
         jsonrpc: "2.0", id: 1, method: "initialize",
         params: { protocolVersion: "2025-11-25", capabilities: {},

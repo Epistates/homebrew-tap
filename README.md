@@ -34,6 +34,8 @@ brew upgrade --cask epistates/tap/mcp-safari
 brew uninstall mcp-safari-server
 ```
 
+A plain `brew upgrade` does the first two in that order. If you upgraded the cask first, `mcp-safari` goes missing once the formula is upgraded: `brew reinstall --cask epistates/tap/mcp-safari` links it again.
+
 ## Check what you downloaded
 
 MCPSafari's app is signed with a Developer ID and notarized by Apple. Each file in an MCPSafari release also has a signed build provenance attestation, which ties it to the GitHub Actions run and the commit that built it. To check the files Homebrew downloaded, with the [GitHub CLI](https://cli.github.com):
