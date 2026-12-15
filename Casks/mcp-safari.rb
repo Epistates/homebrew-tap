@@ -1,9 +1,9 @@
 cask "mcp-safari" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.4.3"
-  sha256 arm:   "58dc74676b8cef72b7cf85580288ff121f6d31e7b447c9d8ee399d4549c458a8",
-         intel: "f0b3e8f7be703c99394b90d676f00a375e394828a91a76ae4ca563e1bff43d1f"
+  version "0.5.0"
+  sha256 arm:   "bfef144d690224b3853bdc0e299435dac4bfa1fa79d03a068e76e697153bbd49",
+         intel: "182b28b8e6737d64cef16e54d43065882ede50bff023038e26318648119c536a"
 
   url "https://github.com/Epistates/MCPSafari/releases/download/v#{version}/MCPSafari-Extension-#{arch}.tar.gz"
   name "MCPSafari"
@@ -15,10 +15,11 @@ cask "mcp-safari" do
     strategy :github_latest
   end
 
-  depends_on formula: "epistates/tap/mcp-safari-server"
   depends_on macos: :sonoma
 
   app "MCPSafari.app"
+  # The server ships inside the app from 0.5.0, so the two always match.
+  binary "#{appdir}/MCPSafari.app/Contents/Helpers/mcp-safari"
 
   preflight_steps do
     # Stop running servers so they don't keep serving the old version. Matching
