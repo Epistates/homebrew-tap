@@ -2,8 +2,8 @@ class McpSafariServer < Formula
   desc "Native Safari browser automation via the Model Context Protocol"
   homepage "https://github.com/Epistates/MCPSafari"
   # One universal binary, signed and notarized, serves Apple silicon and Intel.
-  url "https://github.com/Epistates/MCPSafari/releases/download/v0.6.0/MCPSafari-Server-universal-apple-darwin"
-  sha256 "e2f959ee51b8748e9ed30d47cda50480e4652b519a2c0c31458d5740747caca6"
+  url "https://github.com/Epistates/MCPSafari/releases/download/v0.7.0/MCPSafari-Server-universal-apple-darwin"
+  sha256 "8a7a40e3b3a8f68458d55b280fc34aa8e2f58e6ca8aa10f1f2ab63330c06dfae"
   license "MIT"
 
   livecheck do

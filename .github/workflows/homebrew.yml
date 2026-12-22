@@ -86,21 +86,18 @@ jobs:
           brew tap epistates/tap "$GITHUB_WORKSPACE"
           brew trust --tap epistates/tap
 
-      - name: Install cask and verify it links the app's server
+      - name: Check the independent server before opening the app
         run: |
           brew install --cask epistates/tap/mcp-safari
 
           server_bin="$(brew --prefix)/bin/mcp-safari"
           test -x "$server_bin"
 
-          link_target="$(readlink "$server_bin")"
-          case "$link_target" in
-            /Applications/MCPSafari.app/Contents/Helpers/mcp-safari) ;;
-            *)
-              echo "Unexpected mcp-safari link target: $link_target"
-              exit 1
-              ;;
-          esac
+          helper="/Applications/MCPSafari.app/Contents/Helpers/mcp-safari"
+          test -L "$server_bin"
+          test ! "$server_bin" -ef "$helper"
+          cmp "$server_bin" "$helper"
+          "$server_bin" --version
 
       - name: Check the installed app and server are signed and notarized
         # brew audit's --signing switch is disabled, so check what was installed.
