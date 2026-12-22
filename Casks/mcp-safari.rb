@@ -28,6 +28,11 @@ cask "mcp-safari" do
     terminate_process "mcp-safari"
   end
 
+  uninstall_preflight_steps do
+    # MCP clients keep servers running after the app quits.
+    terminate_process "mcp-safari"
+  end
+
   uninstall quit: "com.epistates.MCPSafari"
 
   zap trash: [
