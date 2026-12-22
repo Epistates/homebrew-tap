@@ -1,9 +1,9 @@
 cask "mcp-safari" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.5.0"
-  sha256 arm:   "bfef144d690224b3853bdc0e299435dac4bfa1fa79d03a068e76e697153bbd49",
-         intel: "182b28b8e6737d64cef16e54d43065882ede50bff023038e26318648119c536a"
+  version "0.6.0"
+  sha256 arm:   "5bfc1815c8eff756637dd8786d1cb1f4f3fc1a6684629411495e22dbce12b7d1",
+         intel: "e7df8f78214b5038f5b938f1b53dbf6de8bce88f908ff6e973c1c832a1544b7e"
 
   url "https://github.com/Epistates/MCPSafari/releases/download/v#{version}/MCPSafari-Extension-#{arch}.tar.gz"
   name "MCPSafari"
@@ -15,7 +15,7 @@ cask "mcp-safari" do
     strategy :github_latest
   end
 
-  depends_on macos: :sonoma
+  depends_on macos: :sequoia
 
   app "MCPSafari.app"
   # The server ships inside the app from 0.5.0, so the two always match.
