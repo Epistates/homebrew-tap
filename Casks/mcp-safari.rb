@@ -1,9 +1,9 @@
 cask "mcp-safari" do
   arch arm: "arm64", intel: "x86_64"
 
-  version "0.6.0"
-  sha256 arm:   "5bfc1815c8eff756637dd8786d1cb1f4f3fc1a6684629411495e22dbce12b7d1",
-         intel: "e7df8f78214b5038f5b938f1b53dbf6de8bce88f908ff6e973c1c832a1544b7e"
+  version "0.7.0"
+  sha256 arm:   "c7d7f5d1a0553b6be43ba714e9802e4db73da966a7dd822602b8256614f815aa",
+         intel: "04cbdb86cec8b455566ff6313824e147765e313ff4bd5766cc3b1fdd5a139fb9"
 
   url "https://github.com/Epistates/MCPSafari/releases/download/v#{version}/MCPSafari-Extension-#{arch}.tar.gz"
   name "MCPSafari"
@@ -18,8 +18,8 @@ cask "mcp-safari" do
   depends_on macos: :sequoia
 
   app "MCPSafari.app"
-  # The server ships inside the app from 0.5.0, so the two always match.
-  binary "#{appdir}/MCPSafari.app/Contents/Helpers/mcp-safari"
+  # A CLI-first launch must not execute a file inside the unopened app.
+  binary "mcp-safari"
 
   preflight_steps do
     # Stop running servers so they don't keep serving the old version. Matching
@@ -40,7 +40,7 @@ cask "mcp-safari" do
   ]
 
   caveats <<~EOS
-    Open MCPSafari.app once so Safari picks up the extension, then enable it in
+    Open MCPSafari.app in Finder once, then enable the extension in
     Safari > Settings > Extensions > MCPSafari Extension.
 
     Allow each site your agent needs from the MCPSafari button in Safari's

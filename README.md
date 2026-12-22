@@ -14,7 +14,7 @@ Homebrew packages from [Epistates](https://github.com/Epistates).
 brew install --cask epistates/tap/mcp-safari
 ```
 
-This installs MCPSafari.app and links the `mcp-safari` server inside it, so the app and server always come from the same release. Since Homebrew 6, Homebrew loads packages from a tap that isn't its own only once you trust them; installing the cask by its full name trusts it.
+This installs MCPSafari.app and links the separate `mcp-safari` executable from the same archive, so the app and server always come from the same release. Since Homebrew 6, Homebrew loads packages from a tap that isn't its own only once you trust them; installing the cask by its full name trusts it.
 
 Then open MCPSafari.app once, turn the extension on in Safari Settings > Extensions, and allow the sites your agent needs from the MCPSafari button in Safari's toolbar. The [MCPSafari README](https://github.com/Epistates/MCPSafari#readme) covers connecting your MCP client.
 
