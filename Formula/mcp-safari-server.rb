@@ -11,11 +11,11 @@ class McpSafariServer < Formula
     strategy :github_latest
   end
 
-  deprecate! date: "2026-12-15", because: "is included in the mcp-safari cask"
+  deprecate! date: "2026-12-15", because: "is included in the mcpsafari cask"
 
   depends_on macos: :sequoia
 
-  # The mcp-safari cask carries a matching server from 0.5.0 and links it as
+  # The mcpsafari cask carries a matching server from 0.5.0 and links it as
   # mcp-safari. This formula keeps its copy out of bin, so upgrading it
   # removes the old link and frees the name for the cask.
   def install
@@ -25,9 +25,10 @@ class McpSafariServer < Formula
 
   def caveats
     <<~EOS
-      The mcp-safari cask now includes the server. Install or upgrade it with
-        brew upgrade --cask epistates/tap/mcp-safari
-      then remove this formula with
+      Homebrew now includes the server in the official mcpsafari cask.
+      Run brew update, then brew upgrade --cask mcpsafari for an existing
+      installation or brew install --cask mcpsafari for a new one.
+      Once the cask supplies mcp-safari, remove this formula with
         brew uninstall mcp-safari-server
     EOS
   end

@@ -3,7 +3,7 @@ name: Homebrew tap
 on:
   pull_request:
     paths:
-      - "Casks/mcp-safari.rb"
+      - "tap_migrations.json"
       - "Formula/mcp-safari-server.rb"
       - "Formula/pmetal.rb"
       - "formula_renames.json"
@@ -11,7 +11,7 @@ on:
   push:
     branches: ["main"]
     paths:
-      - "Casks/mcp-safari.rb"
+      - "tap_migrations.json"
       - "Formula/mcp-safari-server.rb"
       - "Formula/pmetal.rb"
       - "formula_renames.json"
@@ -41,20 +41,15 @@ jobs:
           brew tap epistates/tap "$GITHUB_WORKSPACE"
           brew trust --tap epistates/tap
 
-      - name: Lint formulae and cask
+      - name: Lint formulae and check the cask migration
         run: |
           ruby -c Formula/mcp-safari-server.rb
           ruby -c Formula/pmetal.rb
-          ruby -c Casks/mcp-safari.rb
-          brew style ./Formula/mcp-safari-server.rb ./Formula/pmetal.rb ./Casks/mcp-safari.rb
+          brew style ./Formula/mcp-safari-server.rb ./Formula/pmetal.rb
           brew audit --formula --strict epistates/tap/mcp-safari-server --online
           brew audit --formula --strict epistates/tap/pmetal --online
-          brew audit --cask --strict epistates/tap/mcp-safari --online
-
-      - name: Fetch the MCPSafari app for every architecture and check its sha256
-        # The installs below run on Apple silicon only, so without this a wrong
-        # Intel checksum would reach users before CI saw it.
-        run: brew fetch --cask --arch=all epistates/tap/mcp-safari
+          brew info --json=v2 --cask epistates/tap/mcp-safari |
+            jq -e '.casks[0] | .tap == "homebrew/cask" and .token == "mcpsafari"'
 
       - name: Fetch pmetal's source and check its sha256
         run: brew fetch --build-from-source --formula epistates/tap/pmetal
@@ -74,37 +69,6 @@ jobs:
         run: |
           brew install --formula epistates/tap/mcp-safari-server
           brew test epistates/tap/mcp-safari-server
-
-  cask-lifecycle:
-    runs-on: macos-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-
-      - name: Tap and trust this checkout
-        run: |
-          brew tap epistates/tap "$GITHUB_WORKSPACE"
-          brew trust --tap epistates/tap
-
-      - name: Check the independent server before opening the app
-        run: |
-          brew install --cask epistates/tap/mcp-safari
-
-          server_bin="$(brew --prefix)/bin/mcp-safari"
-          test -x "$server_bin"
-
-          helper="/Applications/MCPSafari.app/Contents/Helpers/mcp-safari"
-          test -L "$server_bin"
-          test ! "$server_bin" -ef "$helper"
-          cmp "$server_bin" "$helper"
-          "$server_bin" --version
-
-      - name: Check the installed app and server are signed and notarized
-        # brew audit's --signing switch is disabled, so check what was installed.
-        run: |
-          codesign --verify --deep --strict -R=notarized --check-notarization /Applications/MCPSafari.app
-          spctl --assess --type execute --verbose /Applications/MCPSafari.app
-          codesign --verify --strict -R=notarized --check-notarization "$(brew --prefix)/bin/mcp-safari"
 
   pmetal-lifecycle:
     runs-on: macos-latest
